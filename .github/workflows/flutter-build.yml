@@ -1592,6 +1592,11 @@ jobs:
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
           submodules: recursive
+      - name: Rename app to FixLink
+        run: |
+          sed -i '/static ref APP_NAME/ s/"RustDesk"/"FixLink"/' libs/hbb_common/src/config.rs
+          grep -n 'static ref APP_NAME' libs/hbb_common/src/config.rs
+          grep -q '"FixLink"' libs/hbb_common/src/config.rs    
 
       - name: Check JNI natives are in ffi.FFI
         # Custom clients rename com.carriez.flutter_hbb; only ffi.FFI keeps its name.

@@ -32,6 +32,7 @@
         android:label="FixLink"
         android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true">
+    
 
         <receiver
             android:name=".BootReceiver"
